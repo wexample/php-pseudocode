@@ -82,8 +82,7 @@ class FunctionParameterConfig extends AbstractConfig
             $defaultCode = ' = ' . $this->convertDefaultValueToPhpCode($this->default);
         }
 
-        return ($this->optional ? '?' : '')
-            . $this->type
+        return ($this->optional ? $this->nullableType($this->type) : $this->type)
             . ' $' . $this->name
             . $defaultCode;
     }

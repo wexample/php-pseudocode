@@ -93,7 +93,11 @@ class ClassPropertyConfig extends AbstractConfig
             ? " = " . $this->formatValue($this->default)
             : "";
 
-        $output .= $this->getIndentation($indentationLevel) . "private {$this->type} \${$this->name}{$default};\n";
+        // A property that may be null says so in its type: `int $id = null`
+        // does not compile.
+        $type = $this->nullable ? $this->nullableType($this->type) : $this->type;
+
+        $output .= $this->getIndentation($indentationLevel) . "private {$type} \${$this->name}{$default};\n";
 
         return $output;
     }

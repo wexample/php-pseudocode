@@ -1,0 +1,5 @@
+items:
+  - type: constant
+    name: MAX_RETRIES
+    value: 3
+    description: "Tried again\nwhen the first call fails."

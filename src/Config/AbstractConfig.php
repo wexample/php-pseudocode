@@ -167,8 +167,28 @@ abstract class AbstractConfig
         if (is_null($value)) {
             return 'null';
         }
+        if (is_array($value)) {
+            $items = [];
+
+            foreach ($value as $key => $item) {
+                $items[] = (is_int($key) ? '' : $this->formatValue($key) . ' => ') . $this->formatValue($item);
+            }
+
+            return '[' . implode(', ', $items) . ']';
+        }
 
         return (string) $value;
+    }
+
+    /**
+     * A type that also takes null, as PHP writes it: `?int`. `mixed` and a
+     * union say so themselves, and refuse the mark.
+     */
+    protected function nullableType(string $type): string
+    {
+        return $type === 'mixed' || str_contains($type, '|') || str_starts_with($type, '?')
+            ? $type
+            : '?' . $type;
     }
 
     /**

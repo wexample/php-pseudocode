@@ -1,0 +1,28 @@
+items:
+  - name: StoredNote
+    type: class
+    description: "A note kept with the words it is found by."
+    properties:
+      - name: id
+        type: int
+        nullable: true
+        description: "The row it is kept in, none before it is saved."
+        default: null
+      - name: tags
+        type: array
+        description: "The words it is found by."
+        default: []
+    methods:
+      - type: method
+        name: __construct
+        description: "Opens a note."
+        parameters:
+          - type: string
+            name: title
+            description: "What it is called."
+          - type: mixed
+            name: source
+            optional: true
+            default: null
+      - type: method
+        name: archive

@@ -147,22 +147,22 @@ class FunctionConfig extends AbstractConfig
     protected function generateSignature(int $indentationLevel = 0): string
     {
         $indentation = $this->getIndentation($indentationLevel);
-        $output = $indentation . sprintf("function %s", $this->name);
+        $output = $indentation . sprintf("function %s(", $this->name);
 
-        if (empty($this->return)) {
-            return $output . "(): " . ($this->return->toCode() ?? 'void') . "\n" . $this->getIndentation($indentationLevel) . "{\n";
+        if (! empty($this->parameters)) {
+            $params = array_map(
+                fn (
+                    FunctionParameterConfig $param
+                ) => $param->toCode(),
+                $this->parameters
+            );
+            $paramIndentation = $this->getIndentation($indentationLevel + 1);
+            $output .= "\n" . $paramIndentation . implode(",\n" . $paramIndentation, $params);
         }
 
-        $output .= "(";
-        $params = array_map(
-            fn (
-                FunctionParameterConfig $param
-            ) => $param->toCode(),
-            $this->parameters
-        );
-        $paramIndentation = $this->getIndentation($indentationLevel + 1);
-        $output .= "\n" . $paramIndentation . implode(",\n" . $paramIndentation, $params);
-        $output .= "): " . ($this->return ? $this->return->toCode() : 'void') . "\n" . $this->getIndentation($indentationLevel) . "{\n";
+        // No return type where the pseudocode gives none: a constructor
+        // takes none, and `void` is more than a function without one says.
+        $output .= ")" . ($this->return ? ": " . $this->return->toCode() : '') . "\n" . $indentation . "{\n";
 
         return $output;
     }

@@ -1,0 +1,10 @@
+items:
+  - type: function
+    name: listEntities
+    description: "List the entities found under src/*/Entity,\neach bundle having its own."
+    parameters:
+      - name: root
+        type: string
+        description: "Where to look from."
+    return:
+      type: array

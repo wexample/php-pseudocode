@@ -46,4 +46,13 @@ class FunctionItemTest extends AbstractGeneratorTestCase
     {
         $this->assertPseudocodeToCode('complex_function');
     }
+
+    /**
+     * A description holding what ends a comment — the star and slash of a
+     * path — does not end the one it is written in.
+     */
+    public function testFunctionDescribedWithACommentEndToCode(): void
+    {
+        $this->assertPseudocodeToCode('function_described_with_a_glob');
+    }
 }

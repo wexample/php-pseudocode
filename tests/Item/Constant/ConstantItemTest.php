@@ -46,4 +46,13 @@ class ConstantItemTest extends AbstractGeneratorTestCase
     {
         $this->assertPseudocodeToCode('constant_using_const');
     }
+
+    /**
+     * A description written on two lines stays a comment: its second line is
+     * not left on its own, as code.
+     */
+    public function testConstantDescribedOnTwoLinesToCode(): void
+    {
+        $this->assertPseudocodeToCode('constant_described_on_two_lines');
+    }
 }

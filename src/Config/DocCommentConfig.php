@@ -129,8 +129,13 @@ class DocCommentConfig extends AbstractConfig
         string $format = 'block'
     ): string {
         $indentation = $this->getIndentation($indentationLevel);
-        // Prepare the base description with an optional prefix.
-        $description = ($prefix ?? '') . $this->description;
+        // Prepare the base description with an optional prefix. What would
+        // end the comment it is written in is taken apart: a path such as
+        // `src/*/Entity` would leave the rest of the comment as code.
+        $description = str_replace('*/', '* /', ($prefix ?? '') . $this->description);
+        // On one line, for the formats that have one only: a second line
+        // would be code as well.
+        $descriptionLine = str_replace("\n", ' ', $description);
 
         // Process parameters and return parts.
         $parametersOutput = '';
@@ -140,12 +145,13 @@ class DocCommentConfig extends AbstractConfig
         if ($this->return) {
             $parametersOutput .= $this->return->toCode($this, $indentationLevel);
         }
+        $parametersOutput = str_replace('*/', '* /', $parametersOutput);
 
         // Build the output according to the requested format.
         switch ($format) {
             case 'block':
                 $output = $indentation . "/**\n"
-                    . $indentation . " * " . $description . "\n";
+                    . $indentation . " * " . str_replace("\n", "\n" . $indentation . " * ", $description) . "\n";
                 if ($parametersOutput) {
                     $output .= $indentation . " *\n" . $parametersOutput . "\n";
                 }
@@ -156,14 +162,14 @@ class DocCommentConfig extends AbstractConfig
             case 'inlineBlock':
                 // Remove newlines and extra spaces for an inline comment.
                 $paramsInline = $parametersOutput ? ' ' . trim(str_replace("\n", " ", $parametersOutput)) : '';
-                $output = $indentation . "/** " . $description . $paramsInline . " */";
+                $output = $indentation . "/** " . $descriptionLine . $paramsInline . " */";
 
                 break;
 
             case 'inline':
                 // Example for an alternative format: using single-line comments.
                 $paramsInline = $parametersOutput ? ' ' . trim(str_replace("\n", " ", $parametersOutput)) : '';
-                $output = $indentation . "// " . $description . $paramsInline;
+                $output = $indentation . "// " . $descriptionLine . $paramsInline;
 
                 break;
 
