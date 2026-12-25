@@ -1,6 +1,6 @@
 # php_pseudocode
 
-Version: 3.1.2
+Version: 3.2.0
 
 A basic PHP package
 
