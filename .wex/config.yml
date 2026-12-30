@@ -4,7 +4,7 @@ domains: []
 git:
   publication_strategy: main_push
 global:
-  name: php_pseudocode
+  name: php-pseudocode
   type: app
   version: 3.2.2
 wex:
